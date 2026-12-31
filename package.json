@@ -1,0 +1,8 @@
+{
+  "name": "a-letter-across-the-distance",
+  "private": true,
+  "description": "An interactive digital postcard and love letter experience from Delhi, India to Mexico City (CDMX), Mexico. For Maddy.",
+  "scripts": {
+    "start": "npx --yes serve -l 5175 ."
+  }
+}

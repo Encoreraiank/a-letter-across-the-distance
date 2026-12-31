@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>A Letter Across the Distance · Delhi → CDMX</title>
+  <meta name="description" content="A digital postcard and handwritten love letter from Delhi, India to Mexico City (CDMX), Mexico." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Kalam:wght@300;400;700&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Warm sunlit desk atmosphere with subtle floating petals -->
+  <div class="desk-bg" aria-hidden="true">
+    <div class="sun-rays"></div>
+    <div class="desk-vignette"></div>
+    <div class="floating-petals" id="floatingPetals"></div>
+  </div>
+
+  <!-- Minimal discreet utility controls -->
+  <div class="corner-controls">
+    <button id="soundToggle" class="icon-btn" type="button" aria-label="Toggle soft paper sounds" aria-pressed="false" title="Paper sound (off)">
+      <svg class="icon-sound-off" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M11 5 6 9H2v6h4l5 4V5z"></path>
+        <line x1="23" y1="9" x2="17" y2="15"></line>
+        <line x1="17" y1="9" x2="23" y2="15"></line>
+      </svg>
+      <svg class="icon-sound-on" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M11 5 6 9H2v6h4l5 4V5z"></path>
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+      </svg>
+    </button>
+
+    <button id="replayBtn" class="pill-btn hidden" type="button" aria-label="Replay postcard from the beginning">
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+        <path d="M3 3v5h5"></path>
+      </svg>
+      <span>Replay</span>
+    </button>
+  </div>
+
+  <!-- Main single-page stage (9:16 portrait composition centered on desktop) -->
+  <main class="stage" data-state="POSTCARD_FRONT" id="stage">
+    <div class="scene-perspective">
+      <div class="postcard-rig" id="postcardRig">
+
+        <!-- ================================================================
+             INSIDE BASE / RIGHT SHEET (Always underneath the hinged cover)
+             Shows Reference 2 in POSTCARD_OPENING, smoothly evolves into
+             Reference 3 readable HTML letter stationery in LETTER_REVEAL.
+             ================================================================ -->
+        <section class="card-inside" id="cardInside" aria-label="Inside of the postcard and letter">
+          <!-- Peeking left airmail border visible in LETTER_REVEAL (matches Ref 3) -->
+          <div class="spine-shadow" aria-hidden="true"></div>
+          <div class="inner-border" aria-hidden="true"></div>
+
+          <!-- Top-right floral sprig (SVG matching Ref 2 & Ref 3) -->
+          <svg class="floral floral-top-right" viewBox="0 0 160 110" aria-hidden="true">
+            <g fill="none" stroke="#5b4628" stroke-width="2.4" stroke-linecap="round">
+              <path d="M150 38 C115 28, 70 26, 22 40" />
+              <path d="M108 32 C98 18, 86 12, 74 10" />
+            </g>
+            <!-- Leaves -->
+            <g stroke="#3f2c1b" stroke-width="2" stroke-linejoin="round">
+              <path d="M62 32 C50 18, 34 18, 22 28 C34 38, 50 38, 62 32 Z" fill="#8f9c46" />
+              <path d="M88 30 C78 14, 62 10, 48 16 C56 30, 74 34, 88 30 Z" fill="#a2ab4d" />
+              <path d="M74 36 C64 52, 48 56, 36 52 C42 40, 58 34, 74 36 Z" fill="#7f8e3d" />
+              <path d="M108 42 C100 60, 88 68, 74 66 C78 52, 92 42, 108 42 Z" fill="#929e44" />
+            </g>
+            <!-- Pink blossom -->
+            <g transform="translate(116, 40)" stroke="#3f2c1b" stroke-width="2">
+              <ellipse cx="0" cy="-16" rx="11" ry="15" fill="#e96f85" />
+              <ellipse cx="15" cy="-5" rx="11" ry="15" transform="rotate(72 15 -5)" fill="#ec7a8f" />
+              <ellipse cx="10" cy="13" rx="11" ry="15" transform="rotate(144 10 13)" fill="#e3647c" />
+              <ellipse cx="-10" cy="13" rx="11" ry="15" transform="rotate(216 -10 13)" fill="#ec7a8f" />
+              <ellipse cx="-15" cy="-5" rx="11" ry="15" transform="rotate(288 -15 -5)" fill="#e56980" />
+              <circle cx="0" cy="0" r="6.5" fill="#f3b664" />
+              <circle cx="0" cy="0" r="2.2" fill="#9c4a3c" stroke="none" />
+            </g>
+          </svg>
+
+          <!-- STATE 2 INTERIM VIEW: Quiet vintage inner postcard (matches Reference 2) -->
+          <div class="inside-preview" id="insidePreview">
+            <button id="openLetterBtn" class="heart-seal-cta" type="button" aria-label="Read my letter">
+              <span class="heart-wave" aria-hidden="true">
+                <svg viewBox="0 0 220 76" width="210" height="72">
+                  <g fill="none" stroke="#a6362c" stroke-width="3.2" stroke-linecap="round">
+                    <path d="M8 26 Q 28 16, 48 26 T 78 26" />
+                    <path d="M12 40 Q 32 30, 52 40 T 78 40" />
+                    <path d="M8 54 Q 28 44, 48 54 T 78 54" />
+                    <path d="M142 26 Q 162 16, 182 26 T 212 26" />
+                    <path d="M142 40 Q 162 30, 182 40 T 208 40" />
+                    <path d="M142 54 Q 162 44, 182 54 T 212 54" />
+                  </g>
+                  <path class="cta-heart-path" d="M110 60 C110 60 84 44 84 26 C84 16 92 10 100 10 C105 10 108 13 110 18 C112 13 115 10 120 10 C128 10 136 16 136 26 C136 44 110 60 110 60 Z" fill="rgba(220,90,104,0.12)" stroke="#a6362c" stroke-width="3.4" stroke-linejoin="round" />
+                </svg>
+              </span>
+              <span class="cta-caption">Read my letter</span>
+            </button>
+          </div>
+
+          <!-- Bottom-right floral sprig for STATE 2 (matches Ref 2) -->
+          <svg class="floral floral-bottom-right" viewBox="0 0 150 100" aria-hidden="true">
+            <g fill="none" stroke="#5b4628" stroke-width="2.2" stroke-linecap="round">
+              <path d="M140 60 C105 70, 62 72, 16 58" />
+            </g>
+            <g stroke="#3f2c1b" stroke-width="1.9" stroke-linejoin="round">
+              <path d="M58 66 C46 80, 30 82, 18 72 C30 62, 46 60, 58 66 Z" fill="#8f9c46" />
+              <path d="M88 62 C76 48, 60 44, 46 50 C56 64, 72 68, 88 62 Z" fill="#a2ab4d" />
+              <path d="M104 52 C96 34, 82 28, 70 32 C74 46, 88 54, 104 52 Z" fill="#7f8e3d" />
+            </g>
+            <g transform="translate(106, 56)" stroke="#3f2c1b" stroke-width="1.9">
+              <ellipse cx="0" cy="-15" rx="10" ry="14" fill="#e96f85" />
+              <ellipse cx="14" cy="-5" rx="10" ry="14" transform="rotate(72 14 -5)" fill="#ec7a8f" />
+              <ellipse cx="9" cy="12" rx="10" ry="14" transform="rotate(144 9 12)" fill="#e3647c" />
+              <ellipse cx="-9" cy="12" rx="10" ry="14" transform="rotate(216 -9 12)" fill="#ec7a8f" />
+              <ellipse cx="-14" cy="-5" rx="10" ry="14" transform="rotate(288 -14 -5)" fill="#e56980" />
+              <circle cx="0" cy="0" r="6" fill="#f3b664" />
+            </g>
+          </svg>
+
+          <!-- STATE 3 FULL READABLE LETTER STATIONERY (matches Reference 3) -->
+          <article class="letter-sheet" id="letterSheet" aria-live="polite">
+            <div class="letter-scroll">
+              <!-- Top hand-drawn sparkling heart -->
+              <div class="letter-top-heart" aria-hidden="true">
+                <svg viewBox="0 0 110 48" width="92" height="40">
+                  <g fill="none" stroke="#b9322c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="20" y1="16" x2="30" y2="21" />
+                    <line x1="18" y1="30" x2="29" y2="28" />
+                    <line x1="90" y1="16" x2="80" y2="21" />
+                    <line x1="92" y1="30" x2="81" y2="28" />
+                    <path d="M55 40 C55 40 37 28 37 16 C37 9 43 5 49 7 C52 8 54 11 55 14 C56 11 58 8 61 7 C67 5 73 9 73 16 C73 28 55 40 55 40 Z" />
+                  </g>
+                </svg>
+              </div>
+
+              <!-- Real, selectable, editable Spanish letter text (injected from LETTER_CONFIG in script.js) -->
+              <div class="letter-body" id="letterBody"></div>
+
+              <!-- Signature block with blush watercolor brushstroke highlight -->
+              <div class="letter-footer">
+                <div class="signature-block">
+                  <span class="signature-lead" id="signatureLead">Con todo mi amor,</span>
+                  <span class="signature-name" id="signatureName">Ankush <span class="sig-heart" aria-hidden="true">♡</span></span>
+                </div>
+
+                <!-- Circular wavy postmark (31.12.2026) -->
+                <div class="letter-postmark" aria-hidden="true">
+                  <svg viewBox="0 0 160 66" width="136" height="56">
+                    <g fill="none" stroke="#5b3e2b" stroke-width="1.8" stroke-linecap="round">
+                      <path d="M4 22 Q 20 14, 36 22 T 66 22 T 96 22" />
+                      <path d="M4 33 Q 20 25, 36 33 T 66 33 T 96 33" />
+                      <path d="M4 44 Q 20 36, 36 44 T 66 44 T 96 44" />
+                    </g>
+                    <g transform="translate(114, 33) rotate(-14)">
+                      <circle r="27" fill="#f9ecd3" stroke="#4a3122" stroke-width="2" />
+                      <circle r="22" fill="none" stroke="#4a3122" stroke-width="1.1" />
+                      <text y="4" text-anchor="middle" font-family="Lora, Georgia, serif" font-size="10.2" font-weight="600" fill="#3a2417" id="postmarkDate">31.12.2026</text>
+                    </g>
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Subtle bottom illustrations echoing Reference 3 -->
+              <div class="letter-bottom-art" aria-hidden="true">
+                <svg class="floral-bottom-left" viewBox="0 0 120 96" width="102" height="82">
+                  <g fill="none" stroke="#5b4628" stroke-width="2" stroke-linecap="round">
+                    <path d="M18 86 C32 60, 44 40, 56 18" />
+                  </g>
+                  <g stroke="#3f2c1b" stroke-width="1.8" stroke-linejoin="round">
+                    <path d="M28 58 C12 46, 12 30, 22 20 C34 30, 36 46, 28 58 Z" fill="#8f9c46" />
+                    <path d="M42 46 C58 38, 66 24, 60 12 C46 16, 40 30, 42 46 Z" fill="#a2ab4d" />
+                    <path d="M52 72 C70 68, 82 58, 82 46 C68 46, 56 56, 52 72 Z" fill="#7f8e3d" />
+                  </g>
+                  <g transform="translate(36, 70)" stroke="#3f2c1b" stroke-width="1.8">
+                    <ellipse cx="0" cy="-13" rx="9" ry="12" fill="#e96f85" />
+                    <ellipse cx="12" cy="-4" rx="9" ry="12" transform="rotate(72 12 -4)" fill="#ec7a8f" />
+                    <ellipse cx="8" cy="10" rx="9" ry="12" transform="rotate(144 8 10)" fill="#e3647c" />
+                    <ellipse cx="-8" cy="10" rx="9" ry="12" transform="rotate(216 -8 10)" fill="#ec7a8f" />
+                    <ellipse cx="-12" cy="-4" rx="9" ry="12" transform="rotate(288 -12 -4)" fill="#e56980" />
+                    <circle cx="0" cy="0" r="5" fill="#f3b664" />
+                  </g>
+                </svg>
+
+                <svg class="landmark-silhouette" viewBox="0 0 150 72" width="136" height="65">
+                  <path d="M12 68 Q28 40 50 54 Q66 44 80 58 L80 68 Z" fill="#c79557" opacity="0.65" />
+                  <path d="M58 68 Q78 36 106 48 Q128 38 144 68 Z" fill="#9e9c4a" opacity="0.7" />
+                  <g fill="#e8ba78" stroke="#4a3122" stroke-width="1.6" stroke-linejoin="round">
+                    <rect x="86" y="34" width="46" height="34" rx="2" />
+                    <rect x="78" y="42" width="10" height="26" />
+                    <rect x="130" y="42" width="10" height="26" />
+                    <path d="M92 34 C92 14, 126 14, 126 34 Z" fill="#e2a85f" />
+                    <path d="M77 42 C77 32, 89 32, 89 42 Z" fill="#e2a85f" />
+                    <path d="M129 42 C129 32, 141 32, 141 42 Z" fill="#e2a85f" />
+                    <line x1="109" y1="12" x2="109" y2="18" stroke="#4a3122" stroke-width="1.8" />
+                    <path d="M104 68 L104 54 C104 49 114 49 114 54 L114 68" fill="#5e3e29" />
+                    <rect x="92" y="46" width="5" height="8" rx="2.5" fill="#5e3e29" stroke="none" />
+                    <rect x="121" y="46" width="5" height="8" rx="2.5" fill="#5e3e29" stroke="none" />
+                  </g>
+                </svg>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- ================================================================
+             HINGED FRONT COVER LEAF (Rotates in real 3D on its left spine)
+             Front face: Exact Reference 1 postcard artwork
+             Back face:  Warm cream paper + red/blue airmail edge strip
+             ================================================================ -->
+        <div class="cover-leaf" id="coverLeaf">
+          <!-- FRONT FACE (Reference 1) -->
+          <div class="cover-front">
+            <img src="./assets/postcard-front.jpg" alt="A Letter Across the Distance — postcard from Delhi, India to CDMX, Mexico" draggable="false" />
+
+            <!-- Clickable CDMX Stamp hotspot with subtle invitation pulse -->
+            <button id="stampHotspot" class="hotspot hotspot-stamp" type="button" aria-label="Tap the CDMX stamp to open the postcard">
+              <span class="hotspot-ring" aria-hidden="true"></span>
+            </button>
+
+            <!-- Clickable Wax Seal hotspot (secondary intuitive trigger) -->
+            <button id="sealHotspot" class="hotspot hotspot-seal" type="button" aria-label="Tap the heart wax seal to open the postcard">
+              <span class="hotspot-ring" aria-hidden="true"></span>
+            </button>
+          </div>
+
+          <!-- BACK FACE (Seen on the left as the cover swings open in State 2 & peeking in State 3) -->
+          <div class="cover-back" aria-hidden="true">
+            <div class="airmail-edge"></div>
+            <div class="cover-back-paper">
+              <p class="back-whisper">Delhi → CDMX</p>
+              <span class="back-heart">♡</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Subtle hint that fades away as soon as the postcard opens -->
+    <p class="tap-hint" id="tapHint">Tap the stamp or wax seal</p>
+  </main>
+
+  <script src="./script.js"></script>
+</body>
+</html>
