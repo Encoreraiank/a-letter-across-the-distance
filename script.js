@@ -6,6 +6,7 @@
    ========================================================================== */
 
 const LETTER_CONFIG = {
+  salutation: 'Para Maddyson,',
   paragraphs: [
     'En este último día del año, me doy cuenta de que, entre tantas dificultades y momentos buenos, lo mejor que me ha pasado —lo más hermoso de mi vida— eres tú. Haber llegado a mi vida es mi mayor bendición.',
     'Te prometo que nunca te voy a soltar la mano, sin importar lo que pase. Te apoyaré siempre, en las buenas y en las malas. No permitiré que te falte nada; llevo dentro de mi todo para ti: el cuidado, la protección y el amor incondicional. Eres mía, solo mía, y yo soy solo tuyo. Te amo con toda mi alma.'
@@ -30,6 +31,7 @@ const sealHotspot = document.getElementById('sealHotspot');
 const openLetterBtn = document.getElementById('openLetterBtn');
 const replayBtn = document.getElementById('replayBtn');
 const soundToggle = document.getElementById('soundToggle');
+const letterSalutation = document.getElementById('letterSalutation');
 const letterBody = document.getElementById('letterBody');
 const signatureLead = document.getElementById('signatureLead');
 const signatureName = document.getElementById('signatureName');
@@ -43,6 +45,7 @@ let audioCtx = null;
 
 // Render editable Spanish letter text verbatim into the DOM
 function renderLetter() {
+  letterSalutation.textContent = LETTER_CONFIG.salutation || '';
   letterBody.innerHTML = '';
   LETTER_CONFIG.paragraphs.forEach((text) => {
     const p = document.createElement('p');

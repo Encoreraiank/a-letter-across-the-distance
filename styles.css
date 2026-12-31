@@ -461,8 +461,26 @@ html, body {
 .letter-top-heart {
   display: flex;
   justify-content: center;
-  margin-bottom: 18px;
+  margin-bottom: 10px;
   flex-shrink: 0;
+}
+
+.letter-salutation {
+  font-family: 'Caveat', cursive;
+  font-size: clamp(1.48rem, 4.8vw, 1.75rem);
+  font-weight: 700;
+  color: #3a1f15;
+  margin: 0 0 10px;
+  line-height: 1.15;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.75s ease, transform 0.75s var(--ease-paper);
+}
+
+.stage[data-state="LETTER_REVEAL"] .letter-salutation {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.35s;
 }
 
 .letter-footer {
