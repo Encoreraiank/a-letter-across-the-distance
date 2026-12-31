@@ -31,6 +31,7 @@ const sealHotspot = document.getElementById('sealHotspot');
 const openLetterBtn = document.getElementById('openLetterBtn');
 const replayBtn = document.getElementById('replayBtn');
 const soundToggle = document.getElementById('soundToggle');
+const bgMusic = document.getElementById('bgMusic');
 const letterSalutation = document.getElementById('letterSalutation');
 const letterBody = document.getElementById('letterBody');
 const signatureLead = document.getElementById('signatureLead');
@@ -41,7 +42,51 @@ const floatingPetals = document.getElementById('floatingPetals');
 let currentState = STATES.FRONT;
 let isAnimating = false;
 let soundEnabled = false;
+let userMuted = false;
+let musicStarted = false;
+let fadeTimer = null;
 let audioCtx = null;
+
+function setSoundUI(on) {
+  soundEnabled = on;
+  soundToggle.setAttribute('aria-pressed', String(on));
+  soundToggle.title = on ? 'Music on (tap to mute)' : 'Music off (tap to play)';
+}
+
+function fadeMusicTo(targetVolume, durationMs = 1400) {
+  if (!bgMusic) return;
+  if (fadeTimer) {
+    clearInterval(fadeTimer);
+    fadeTimer = null;
+  }
+  const steps = 28;
+  const interval = durationMs / steps;
+  const startVol = bgMusic.volume;
+  const delta = targetVolume - startVol;
+  let step = 0;
+  fadeTimer = setInterval(() => {
+    step++;
+    const v = startVol + delta * (step / steps);
+    bgMusic.volume = Math.max(0, Math.min(1, v));
+    if (step >= steps) {
+      clearInterval(fadeTimer);
+      fadeTimer = null;
+      if (targetVolume === 0) bgMusic.pause();
+    }
+  }, interval);
+}
+
+function startMusicIfAllowed() {
+  if (!bgMusic || userMuted) return;
+  if (bgMusic.paused) {
+    bgMusic.volume = 0;
+    bgMusic.play().then(() => {
+      musicStarted = true;
+      setSoundUI(true);
+      fadeMusicTo(0.85, 1800);
+    }).catch(() => {});
+  }
+}
 
 // Render editable Spanish letter text verbatim into the DOM
 function renderLetter() {
@@ -147,11 +192,12 @@ function openPostcard(triggerEl) {
   if (isAnimating || currentState !== STATES.FRONT) return;
   isAnimating = true;
   if (triggerEl) triggerEl.classList.add('pressed');
+  startMusicIfAllowed();
   playStampSound();
 
   window.setTimeout(() => {
     if (triggerEl) triggerEl.classList.remove('pressed');
-    playPaperSound(0.95, 0.06);
+    playPaperSound(0.95, 0.05);
     setState(STATES.OPENING, 1650);
   }, 260);
 }
@@ -179,12 +225,27 @@ openLetterBtn.addEventListener('click', revealLetter);
 replayBtn.addEventListener('click', replayExperience);
 
 soundToggle.addEventListener('click', () => {
-  soundEnabled = !soundEnabled;
-  soundToggle.setAttribute('aria-pressed', String(soundEnabled));
-  soundToggle.title = soundEnabled ? 'Paper sound (on)' : 'Paper sound (off)';
-  if (soundEnabled) {
+  if (!soundEnabled) {
+    userMuted = false;
+    setSoundUI(true);
     ensureAudio();
-    playStampSound();
+    if (bgMusic) {
+      if (bgMusic.paused) {
+        bgMusic.volume = 0;
+        bgMusic.play().then(() => {
+          musicStarted = true;
+          fadeMusicTo(0.85, 900);
+        }).catch(() => {});
+      } else {
+        fadeMusicTo(0.85, 600);
+      }
+    }
+  } else {
+    userMuted = true;
+    setSoundUI(false);
+    if (bgMusic && !bgMusic.paused) {
+      fadeMusicTo(0, 500);
+    }
   }
 });
 
