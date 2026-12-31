@@ -62,15 +62,21 @@ html, body {
   background:
     linear-gradient(
       128deg,
-      transparent 20%,
-      rgba(255, 196, 118, 0.14) 30%,
+      transparent 18%,
+      rgba(255, 204, 126, 0.16) 29%,
       transparent 38%,
-      rgba(255, 190, 108, 0.12) 50%,
-      transparent 58%,
-      rgba(255, 206, 130, 0.10) 70%,
-      transparent 80%
+      rgba(255, 192, 112, 0.14) 50%,
+      transparent 59%,
+      rgba(255, 210, 138, 0.11) 71%,
+      transparent 82%
     );
+  animation: sunBreathe 9s ease-in-out infinite alternate;
   pointer-events: none;
+}
+
+@keyframes sunBreathe {
+  0% { opacity: 0.78; transform: translate3d(-1%, 0, 0); }
+  100% { opacity: 1; transform: translate3d(1.5%, 1%, 0); }
 }
 
 .desk-vignette {
@@ -239,11 +245,31 @@ html, body {
   border-radius: var(--card-radius);
   overflow: hidden;
   background:
-    radial-gradient(ellipse at 50% 45%, #fcf2dd 0%, var(--cream) 58%, var(--cream-deep) 100%);
-  border: 1px solid rgba(130, 86, 52, 0.28);
+    radial-gradient(ellipse at 32% 18%, rgba(255, 232, 186, 0.85) 0%, transparent 55%),
+    radial-gradient(ellipse at 75% 82%, rgba(238, 192, 132, 0.42) 0%, transparent 52%),
+    linear-gradient(165deg, #fdf3de 0%, #f7e6c4 52%, #efdab1 100%);
+  border: 1px solid rgba(118, 76, 42, 0.34);
   box-shadow:
-    inset 0 0 0 1px rgba(255, 252, 244, 0.7),
-    inset 0 0 46px rgba(186, 146, 98, 0.24);
+    inset 0 0 0 1px rgba(255, 252, 242, 0.75),
+    inset 0 0 58px rgba(176, 128, 76, 0.32);
+}
+
+/* Warm diagonal sunlight overlay matching Reference 3 */
+.card-inside::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      138deg,
+      transparent 36%,
+      rgba(255, 212, 140, 0.18) 46%,
+      transparent 54%,
+      rgba(255, 200, 122, 0.14) 68%,
+      transparent 78%
+    );
+  pointer-events: none;
+  z-index: 6;
 }
 
 /* Subtle paper fiber grain */
@@ -252,10 +278,10 @@ html, body {
   position: absolute;
   inset: 0;
   background-image:
-    radial-gradient(rgba(110, 72, 42, 0.04) 1px, transparent 0),
-    radial-gradient(rgba(155, 108, 66, 0.03) 1px, transparent 0);
-  background-size: 18px 18px, 27px 27px;
-  background-position: 0 0, 9px 11px;
+    radial-gradient(rgba(110, 72, 42, 0.055) 1px, transparent 0),
+    radial-gradient(rgba(165, 114, 64, 0.04) 1px, transparent 0);
+  background-size: 14px 14px, 23px 23px;
+  background-position: 0 0, 7px 9px;
   pointer-events: none;
   z-index: 1;
 }
@@ -265,10 +291,10 @@ html, body {
   top: 0;
   bottom: 0;
   left: 0;
-  width: 24px;
-  background: linear-gradient(90deg, rgba(84, 48, 26, 0.24) 0%, rgba(84, 48, 26, 0.06) 55%, transparent 100%);
+  width: 34px;
+  background: linear-gradient(90deg, rgba(66, 36, 18, 0.32) 0%, rgba(78, 44, 22, 0.12) 48%, transparent 100%);
   pointer-events: none;
-  z-index: 5;
+  z-index: 8;
 }
 
 .inner-border {
@@ -391,26 +417,46 @@ html, body {
   display: flex;
   flex-direction: column;
   opacity: 0;
-  transform: translateY(28px) scale(0.985);
+  transform: translateY(22px) scale(0.985);
   pointer-events: none;
-  transition: opacity 0.85s ease, transform 1.05s var(--ease-paper);
+  transition: opacity 0.8s ease, transform 1.0s var(--ease-paper);
+  /* Use Reference 3's genuine warm vintage stationery artwork along the border, flowers, temple & sunlight */
+  background: url('./assets/postcard-letter.jpg') center / cover no-repeat;
+}
+
+/* Softly blend a warm cream parchment reading sheet over the middle so REAL selectable HTML text sits crisply inside Reference 3's exact hand-drawn frame! */
+.letter-sheet::before {
+  content: "";
+  position: absolute;
+  top: 16%;
+  bottom: 24%;
+  left: 9.5%;
+  right: 7.5%;
+  border-radius: 18px;
+  background:
+    radial-gradient(ellipse at 50% 48%, rgba(251, 238, 210, 0.98) 0%, rgba(247, 230, 194, 0.97) 68%, rgba(243, 222, 182, 0.88) 100%);
+  box-shadow: 0 0 28px 18px rgba(246, 229, 194, 0.92);
+  pointer-events: none;
+  z-index: 0;
 }
 
 .stage[data-state="LETTER_REVEAL"] .letter-sheet {
   opacity: 1;
   transform: translateY(0) scale(1);
   pointer-events: auto;
-  transition-delay: 0.22s;
+  transition-delay: 0.2s;
 }
 
 .letter-scroll {
   position: relative;
+  z-index: 2;
   height: 100%;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
-  padding: 28px 24px 20px 26px;
+  padding: 25% 12% 28% 14%;
   display: flex;
   flex-direction: column;
+  justify-content: center;
   scrollbar-width: thin;
   scrollbar-color: rgba(130, 86, 52, 0.3) transparent;
 }
@@ -423,27 +469,42 @@ html, body {
   border-radius: 999px;
 }
 
-.letter-top-heart {
-  display: flex;
-  justify-content: center;
-  margin-top: 12px;
-  margin-bottom: 12px;
-  flex-shrink: 0;
+/* Hide the simple SVG placeholders when Reference 3's rich real artwork is showing behind! */
+.letter-top-heart,
+.letter-bottom-art,
+.letter-postmark,
+.letter-footer {
+  display: none;
 }
 
 .letter-body {
   font-family: 'Kalam', 'Lora', Georgia, serif;
-  font-size: clamp(1rem, 3.8vw, 1.15rem);
+  font-size: clamp(0.95rem, 3.65vw, 1.12rem);
   font-weight: 400;
-  line-height: 1.56;
-  color: #2b1a12;
+  line-height: 1.54;
+  color: #2b1810;
   letter-spacing: 0.005em;
   position: relative;
   z-index: 3;
 }
 
 .letter-body p {
-  margin: 0 0 14px;
+  margin: 0 0 13px;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.85s ease, transform 0.85s var(--ease-paper);
+}
+
+.stage[data-state="LETTER_REVEAL"] .letter-body p:nth-child(1) {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.55s;
+}
+
+.stage[data-state="LETTER_REVEAL"] .letter-body p:nth-child(2) {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.95s;
 }
 
 .letter-body p:last-child {
@@ -704,23 +765,11 @@ html, body {
     transform: rotate(0deg) translate3d(10%, 0, 0) scale(0.9);
   }
   .letter-scroll {
-    padding: 24px 18px 16px 22px;
+    padding: 24% 11% 27% 13%;
   }
   .letter-body {
-    font-size: 0.98rem;
-    line-height: 1.5;
-  }
-  .letter-postmark svg {
-    width: 112px;
-    height: 46px;
-  }
-  .landmark-silhouette {
-    width: 116px;
-    height: 56px;
-  }
-  .floral-bottom-left {
-    width: 84px;
-    height: 68px;
+    font-size: 0.93rem;
+    line-height: 1.48;
   }
 }
 
