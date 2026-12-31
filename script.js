@@ -7,9 +7,16 @@
 
 const LETTER_CONFIG = {
   salutation: 'Para Maddyson,',
-  paragraphs: [
-    'En este último día del año, me doy cuenta de que, entre tantas dificultades y momentos buenos, lo mejor que me ha pasado —lo más hermoso de mi vida— eres tú. Haber llegado a mi vida es mi mayor bendición.',
-    'Te prometo que nunca te voy a soltar la mano, sin importar lo que pase. Te apoyaré siempre, en las buenas y en las malas. No permitiré que te falte nada; llevo dentro de mi todo para ti: el cuidado, la protección y el amor incondicional. Eres mía, solo mía, y yo soy solo tuyo. Te amo con toda mi alma.'
+  pages: [
+    [
+      'En este último día del año, me doy cuenta de que, entre tantas dificultades y momentos buenos, lo mejor que me ha pasado —lo más hermoso de mi vida— eres tú. Haber llegado a mi vida es mi mayor bendición.',
+      'Te prometo que nunca te voy a soltar la mano, sin importar lo que pase. Te apoyaré siempre, en las buenas y en las malas. No permitiré que te falte nada; llevo dentro de mi todo para ti: el cuidado, la protección y el amor incondicional. Eres mía, solo mía, y yo soy solo tuyo. Te amo con toda mi alma.'
+    ],
+    [
+      'En este último día del año, solo quiero darte las gracias de corazón…',
+      'Gracias por llegar a mi vida y llenarla de luz.\nGracias por tu amor, por tu paciencia y por cada sonrisa que me regalas.\nGracias por quedarte a mi lado incluso en los días difíciles.\nGracias por ser mi paz, mi alegría y la mujer más especial de mi mundo.',
+      'Eres mía, solo mía, y yo soy solo tuyo.\nTe amo con toda mi alma, hoy y siempre. ❤️'
+    ]
   ],
   signatureLead: 'Con todo mi amor,',
   signatureName: 'Ankush',
@@ -34,12 +41,15 @@ const soundToggle = document.getElementById('soundToggle');
 const bgMusic = document.getElementById('bgMusic');
 const letterSalutation = document.getElementById('letterSalutation');
 const letterBody = document.getElementById('letterBody');
+const pageIndicator = document.getElementById('pageIndicator');
+const pageTurnBtn = document.getElementById('pageTurnBtn');
 const signatureLead = document.getElementById('signatureLead');
 const signatureName = document.getElementById('signatureName');
 const postmarkDate = document.getElementById('postmarkDate');
 const floatingPetals = document.getElementById('floatingPetals');
 
 let currentState = STATES.FRONT;
+let currentPage = 0;
 let isAnimating = false;
 let soundEnabled = false;
 let userMuted = false;
@@ -88,18 +98,41 @@ function startMusicIfAllowed() {
   }
 }
 
-// Render editable Spanish letter text verbatim into the DOM
-function renderLetter() {
-  letterSalutation.textContent = LETTER_CONFIG.salutation || '';
+// Render active Spanish letter page verbatim into the DOM (preserving line breaks)
+function renderLetterPage(pageIdx = 0) {
+  currentPage = pageIdx;
+  const totalPages = LETTER_CONFIG.pages.length;
+  letterSalutation.textContent = pageIdx === 0 ? (LETTER_CONFIG.salutation || '') : '';
+  letterSalutation.style.display = pageIdx === 0 ? '' : 'none';
   letterBody.innerHTML = '';
-  LETTER_CONFIG.paragraphs.forEach((text) => {
+  LETTER_CONFIG.pages[pageIdx].forEach((text) => {
     const p = document.createElement('p');
-    p.textContent = text;
+    p.innerHTML = text.replace(/\n/g, '<br>');
     letterBody.appendChild(p);
   });
+  pageIndicator.textContent = `${pageIdx + 1} / ${totalPages}`;
+  pageTurnBtn.textContent = pageIdx === 0 ? 'Página 2 →' : '← Página 1';
   signatureLead.textContent = LETTER_CONFIG.signatureLead;
   signatureName.innerHTML = `${LETTER_CONFIG.signatureName} <span class="sig-heart" aria-hidden="true">♡</span>`;
   postmarkDate.textContent = LETTER_CONFIG.postmarkDate;
+}
+
+function renderLetter() {
+  renderLetterPage(0);
+}
+
+function turnPage() {
+  const nextPage = currentPage === 0 ? 1 : 0;
+  playPaperSound(0.55, 0.045);
+  letterBody.classList.remove('page-fade-in');
+  letterBody.classList.add('page-fade-out');
+  window.setTimeout(() => {
+    renderLetterPage(nextPage);
+    const scroller = document.querySelector('.letter-scroll');
+    if (scroller) scroller.scrollTop = 0;
+    letterBody.classList.remove('page-fade-out');
+    letterBody.classList.add('page-fade-in');
+  }, 240);
 }
 
 // Create delicate drifting rose petals on the sunlit wooden desk
@@ -215,6 +248,8 @@ function replayExperience() {
   playPaperSound(0.65, 0.045);
   const scroller = document.querySelector('.letter-scroll');
   if (scroller) scroller.scrollTop = 0;
+  letterBody.classList.remove('page-fade-out', 'page-fade-in');
+  renderLetterPage(0);
   setState(STATES.FRONT, 1500);
 }
 
@@ -222,6 +257,7 @@ function replayExperience() {
 stampHotspot.addEventListener('click', () => openPostcard(stampHotspot));
 sealHotspot.addEventListener('click', () => openPostcard(sealHotspot));
 openLetterBtn.addEventListener('click', revealLetter);
+pageTurnBtn.addEventListener('click', turnPage);
 replayBtn.addEventListener('click', replayExperience);
 
 soundToggle.addEventListener('click', () => {
