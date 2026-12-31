@@ -327,11 +327,9 @@ html, body {
   height: auto;
 }
 
-.stage[data-state="LETTER_REVEAL"] .floral-top-right,
-.stage[data-state="LETTER_REVEAL"] .floral-bottom-right,
-.stage[data-state="LETTER_REVEAL"] .inner-border {
+.stage[data-state="LETTER_REVEAL"] .floral-bottom-right {
   opacity: 0;
-  transform: translateY(-8px) scale(0.96);
+  transform: translateY(10px) scale(0.96);
   pointer-events: none;
 }
 
@@ -413,6 +411,7 @@ html, body {
 /* --------------------------------------------------------------------------
    STATE 3 Full Readable Letter Stationery (matches Reference 3)
    -------------------------------------------------------------------------- */
+/* Clean, timeless, warm cream vintage stationery — zero dome graphic, zero ghost text! */
 .letter-sheet {
   position: absolute;
   inset: 0;
@@ -423,23 +422,11 @@ html, body {
   transform: translateY(22px) scale(0.985);
   pointer-events: none;
   transition: opacity 0.8s ease, transform 1.0s var(--ease-paper);
-  /* Use Reference 3's genuine warm vintage stationery artwork along the border, flowers, temple & sunlight */
-  background: url('./assets/postcard-letter.jpg') center / cover no-repeat;
+  background: transparent;
 }
 
-/* Solid warm parchment sheet over ONLY the baked-in text area (18%–68%) so Reference 3's flowers, temple, blush signature & 31.12.2026 postmark shine cleanly with zero ghost text! */
 .letter-sheet::before {
-  content: "";
-  position: absolute;
-  top: 17.5%;
-  bottom: 31.5%;
-  left: 9.5%;
-  right: 6.5%;
-  border-radius: 14px;
-  background: linear-gradient(168deg, #f9ebd0 0%, #f6e4bf 58%, #f3dfb5 100%);
-  box-shadow: 0 0 18px 12px #f6e4bf;
-  pointer-events: none;
-  z-index: 0;
+  content: none;
 }
 
 .stage[data-state="LETTER_REVEAL"] .letter-sheet {
@@ -455,7 +442,7 @@ html, body {
   height: 100%;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
-  padding: 20% 10% 35% 13.5%;
+  padding: 58px 26px 26px 30px;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -471,27 +458,58 @@ html, body {
   border-radius: 999px;
 }
 
-/* Hide the simple SVG placeholders when Reference 3's rich real artwork is showing behind! */
-.letter-top-heart,
-.letter-bottom-art,
-.letter-postmark,
+.letter-top-heart {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 18px;
+  flex-shrink: 0;
+}
+
 .letter-footer {
-  display: none;
+  margin-top: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 3;
+}
+
+.letter-postmark {
+  display: block;
+  flex-shrink: 0;
+  opacity: 0.9;
+  transform: translateX(4px);
+}
+
+.letter-bottom-art {
+  margin-top: auto;
+  padding-top: 10px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  pointer-events: none;
+}
+
+/* Remove the domed temple/building silhouette completely */
+.landmark-silhouette {
+  display: none !important;
 }
 
 .letter-body {
   font-family: 'Kalam', 'Lora', Georgia, serif;
-  font-size: clamp(0.86rem, 3.25vw, 1.02rem);
+  font-size: clamp(0.95rem, 3.65vw, 1.12rem);
   font-weight: 400;
-  line-height: 1.46;
+  line-height: 1.56;
   color: #2b1810;
-  letter-spacing: 0.004em;
+  letter-spacing: 0.005em;
   position: relative;
   z-index: 3;
 }
 
 .letter-body p {
-  margin: 0 0 11px;
+  margin: 0 0 14px;
   opacity: 0;
   transform: translateY(8px);
   transition: opacity 0.85s ease, transform 0.85s var(--ease-paper);
@@ -769,11 +787,11 @@ html, body {
     transform: rotate(0deg) translate3d(10%, 0, 0) scale(0.9);
   }
   .letter-scroll {
-    padding: 24% 11% 27% 13%;
+    padding: 50px 20px 20px 24px;
   }
   .letter-body {
-    font-size: 0.93rem;
-    line-height: 1.48;
+    font-size: 0.96rem;
+    line-height: 1.52;
   }
 }
 
