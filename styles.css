@@ -327,9 +327,12 @@ html, body {
   height: auto;
 }
 
-.stage[data-state="LETTER_REVEAL"] .floral-bottom-right {
+.stage[data-state="LETTER_REVEAL"] .floral-top-right,
+.stage[data-state="LETTER_REVEAL"] .floral-bottom-right,
+.stage[data-state="LETTER_REVEAL"] .inner-border {
   opacity: 0;
-  transform: translateY(14px) scale(0.95);
+  transform: translateY(-8px) scale(0.96);
+  pointer-events: none;
 }
 
 /* --------------------------------------------------------------------------
@@ -424,18 +427,17 @@ html, body {
   background: url('./assets/postcard-letter.jpg') center / cover no-repeat;
 }
 
-/* Softly blend a warm cream parchment reading sheet over the middle so REAL selectable HTML text sits crisply inside Reference 3's exact hand-drawn frame! */
+/* Solid warm parchment sheet over ONLY the baked-in text area (18%–68%) so Reference 3's flowers, temple, blush signature & 31.12.2026 postmark shine cleanly with zero ghost text! */
 .letter-sheet::before {
   content: "";
   position: absolute;
-  top: 16%;
-  bottom: 24%;
+  top: 17.5%;
+  bottom: 31.5%;
   left: 9.5%;
-  right: 7.5%;
-  border-radius: 18px;
-  background:
-    radial-gradient(ellipse at 50% 48%, rgba(251, 238, 210, 0.98) 0%, rgba(247, 230, 194, 0.97) 68%, rgba(243, 222, 182, 0.88) 100%);
-  box-shadow: 0 0 28px 18px rgba(246, 229, 194, 0.92);
+  right: 6.5%;
+  border-radius: 14px;
+  background: linear-gradient(168deg, #f9ebd0 0%, #f6e4bf 58%, #f3dfb5 100%);
+  box-shadow: 0 0 18px 12px #f6e4bf;
   pointer-events: none;
   z-index: 0;
 }
@@ -453,7 +455,7 @@ html, body {
   height: 100%;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
-  padding: 25% 12% 28% 14%;
+  padding: 20% 10% 35% 13.5%;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -479,17 +481,17 @@ html, body {
 
 .letter-body {
   font-family: 'Kalam', 'Lora', Georgia, serif;
-  font-size: clamp(0.95rem, 3.65vw, 1.12rem);
+  font-size: clamp(0.86rem, 3.25vw, 1.02rem);
   font-weight: 400;
-  line-height: 1.54;
+  line-height: 1.46;
   color: #2b1810;
-  letter-spacing: 0.005em;
+  letter-spacing: 0.004em;
   position: relative;
   z-index: 3;
 }
 
 .letter-body p {
-  margin: 0 0 13px;
+  margin: 0 0 11px;
   opacity: 0;
   transform: translateY(8px);
   transition: opacity 0.85s ease, transform 0.85s var(--ease-paper);
@@ -587,9 +589,11 @@ html, body {
   transform: rotateY(-148deg);
 }
 
-/* STATE 3: Fold it further back so only its thin airmail edge peeks on the left (Reference 3) */
+/* STATE 3: Fold cover cleanly away behind the left spine so it doesn't clip at the viewport edge */
 .stage[data-state="LETTER_REVEAL"] .cover-leaf {
-  transform: rotateY(-174deg) translateX(10px);
+  transform: rotateY(-178deg) translateX(0);
+  opacity: 0;
+  transition: transform 1.2s var(--ease-paper), opacity 0.6s ease 0.55s;
   pointer-events: none;
 }
 
