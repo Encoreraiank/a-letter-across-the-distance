@@ -15,7 +15,7 @@ const LETTER_CONFIG = {
     [
       'En este último día del año, solo quiero darte las gracias de corazón…',
       'Gracias por llegar a mi vida y llenarla de luz.\nGracias por tu amor, por tu paciencia y por cada sonrisa que me regalas.\nGracias por quedarte a mi lado incluso en los días difíciles.\nGracias por ser mi paz, mi alegría y la mujer más especial de mi mundo.',
-      'Eres mía, solo mía, y yo soy solo tuyo.\nTe amo con toda mi alma, hoy y siempre. ❤️'
+      'Eres mía, solo mía, y yo soy solo tuyo. Te amo con toda mi alma, hoy y siempre. ❤️\nGracias, mi amor, mi hermosa Maddyson, mi esposa.'
     ]
   ],
   signatureLead: 'Con todo mi amor,',
